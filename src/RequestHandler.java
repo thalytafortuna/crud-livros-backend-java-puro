@@ -1,3 +1,4 @@
+import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 
@@ -120,9 +121,9 @@ public class RequestHandler implements HttpHandler {
             String body = new String(
                     exchange.getRequestBody().readAllBytes(),
                     StandardCharsets.UTF_8);
-            ConversorLivro cl = new ConversorLivro();
+            Gson gson = new Gson();
             RepositoryBanco rb = new RepositoryBanco();
-            Livro livro = cl.desserializar(body);
+            Livro livro = gson.fromJson(body, Livro.class);
             livro.setId(id);
             boolean livroAlterado = rb.alterarLivro(livro);
             if(livroAlterado){
@@ -144,9 +145,9 @@ public class RequestHandler implements HttpHandler {
                 exchange.getRequestBody().readAllBytes(),
                 StandardCharsets.UTF_8
         );
-        ConversorLivro cl = new ConversorLivro();
+        Gson gson = new Gson();
         RepositoryBanco rb = new RepositoryBanco();
-        Livro novoLivro = cl.desserializar(body);
+        Livro novoLivro = gson.fromJson(body, Livro.class);
         rb.cadastrarLivro(novoLivro);
 
 
@@ -208,8 +209,8 @@ public class RequestHandler implements HttpHandler {
                 dto.setCodigoResposta(404);
             }
             else {
-                ConversorLivro cl = new ConversorLivro();
-                String json = cl.serializar(livro);
+                Gson gson = new Gson();
+                String json = gson.toJson(livro);
                 dto.setResponse(json);
                 dto.setCodigoResposta(200);
             }
@@ -222,8 +223,8 @@ public class RequestHandler implements HttpHandler {
         ResponseDTO dto = new ResponseDTO();
         RepositoryBanco rb = new RepositoryBanco();
         List<Livro> lista = rb.buscarTodos();
-        ConversorLivro cl = new ConversorLivro();
-        String json = cl.serializarLista(lista);
+        Gson gson = new Gson();
+        String json = gson.toJson(lista);
         dto.setResponse(json);
         dto.setCodigoResposta(200);
 
