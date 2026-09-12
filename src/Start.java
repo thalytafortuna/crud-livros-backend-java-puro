@@ -11,12 +11,6 @@ public class Start {
 
     public static void main(String[] args) throws IOException {
 
-        String[] vetor = {"Thalyta", "Pires", "Fortuna"};
-
-
-        for(String valor : vetor){
-            System.out.println(valor);
-        }
         iniciarServer(9000, "/", 2);
 
     }
