@@ -2,13 +2,13 @@ import java.util.List;
 
 public interface Repository {
 
-    public Livro cadastrarLivro(Livro livro);
+    Livro cadastrarLivro(Livro livro);
 
-    public List<Livro> buscarTodos();
+    List<Livro> buscarTodos();
 
-    public boolean alterarLivro(Livro livro);
+    boolean alterarLivro(Livro livro);
 
-    public boolean deletarLivro(int id);
+    boolean deletarLivro(int id);
 
-    public Livro buscarPorId(int id);
+    Livro buscarPorId(int id);
 }
