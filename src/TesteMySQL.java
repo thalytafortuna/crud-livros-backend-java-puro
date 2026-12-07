@@ -22,10 +22,12 @@ public class TesteMySQL {
         Connection conn = null;
 
         try {
-             conn = DriverManager.getConnection(
+            String mysqlUser = System.getenv("MYSQL_USER");
+            String mysqlPassword = System.getenv("MYSQL_PASSWORD");
+            conn = DriverManager.getConnection(
                     "jdbc:mysql://localhost:3306/livros",
-                    "root",
-                    "Meteoro$0804#bd"
+                    mysqlUser,
+                    mysqlPassword
             );
 
             return conn;
